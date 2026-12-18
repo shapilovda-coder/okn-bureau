@@ -91,6 +91,28 @@ for (const { source: route, destination } of routes) {
   const robots = html.match(/<meta[^>]+name=["']robots["'][^>]+content=["']([^"']+)["']/i)?.[1] || "";
   if (/noindex/i.test(robots)) fail(`${route}: accidental noindex`);
 
+  // Reject the previous failure mode: a native GET containing visitor details.
+  if (count(html, /<main\b/gi) !== 1 || count(html, /<\/main>/gi) !== 1 || html.indexOf("</main>") > html.indexOf("<footer")) {
+    fail(`${route}: проверьте границы main и footer`);
+  }
+  if (destination.startsWith("service-") || /id="(?:contactForm|fphone)"/.test(html)) {
+    const form = html.match(/<form\b[^>]*\bid="contactForm"[^>]*>([\s\S]*?)<\/form>/i);
+    const opening = form?.[0].split(">")[0] || "";
+    if (!form || !/\bmethod="post"/i.test(opening) || !/\baction="\/api\/lead"/.test(opening)) {
+      fail(`${route}: форма должна использовать POST /api/lead`);
+    } else {
+      for (const id of ["fname", "fphone", "ftype", "fdesc", "website_url", "submitBtn", "leadStatus"]) {
+        if (!form[1].includes(`id="${id}"`)) fail(`${route}: отсутствует поле или элемент формы ${id}`);
+      }
+      if (!html.includes('id="formSuccess"') || form[1].includes('id="formSuccess"')) {
+        fail(`${route}: подтверждение должно находиться за пределами формы`);
+      }
+      if (!/<script\b[^>]*src="\/assets\/js\/lead-[^"]+\.js"/.test(html)) {
+        fail(`${route}: не подключён обработчик формы`);
+      }
+    }
+  }
+
   const jsonLdBlocks = [...html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
   const schemas = [];
   for (const [index, block] of jsonLdBlocks.entries()) {
