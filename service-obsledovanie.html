@@ -2137,6 +2137,18 @@
   ]
 }
 </script>
+<script>
+  function cleanLeadUrl(value) {
+    if (!value) return '';
+    const url = new URL(value);
+    if (!['name','phone','description','website','website_url'].some(key => url.searchParams.has(key))) return value;
+    for (const key of ['name','phone','description','service','website','website_url']) url.searchParams.delete(key);
+    return url.href;
+  }
+  if (cleanLeadUrl(location.href) !== location.href) {
+    history.replaceState(history.state, '', cleanLeadUrl(location.href));
+  }
+</script>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
@@ -2146,7 +2158,7 @@
         k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
     })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=108697214', 'ym');
 
-    ym(108697214, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+    ym(108697214, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: cleanLeadUrl(document.referrer), url: cleanLeadUrl(location.href), accurateTrackBounce:true, trackLinks:true});
 </script>
 <!-- /Yandex.Metrika counter -->
 <!-- Google tag (gtag.js) -->
@@ -2156,9 +2168,18 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 
-  gtag('config', 'G-ZGYTL1MPJB');
+  gtag('config', 'G-ZGYTL1MPJB', { page_location: cleanLeadUrl(location.href), page_referrer: cleanLeadUrl(document.referrer) });
 </script>
 <link rel="stylesheet" href="/assets/css/breadcrumbs.css">
+<style>
+  #contactForm, #contactForm .form-group, #contactForm .form-row { min-width: 0; }
+  #contactForm select, #contactForm textarea, #contactForm input:not([tabindex="-1"]) { min-width: 0; width: 100%; }
+  #contactForm select { text-overflow: ellipsis; }
+  #contactForm [aria-invalid="true"] { border-color: #873325; }
+  #contactForm, #contactForm :is(input, select, textarea, button), #formSuccess { scroll-margin-block: 96px; }
+</style>
+
+<link rel="stylesheet" href="/assets/css/site-20261218.css">
 </head>
 
 <body>
@@ -2169,27 +2190,42 @@
 <header>
   <a href="/" class="logo" aria-label="ОКН.Проект — главная страница">ОКН<span>.</span>Проект</a>
   <nav id="desktopNav" aria-label="Основная навигация">
-    <div class="nav-services">
-      <a href="/#services">Услуги</a>
-      <div class="services-dropdown" aria-label="Страницы услуг">
-        <a href="/proekt-restavratsii-okn">Проект реставрации ОКН</a>
-        <a href="/razdel-obespecheniya-sohrannosti-okn">Раздел обеспечения сохранности ОКН</a>
-        <a href="/proekt-prisposobleniya-okn">Проект приспособления ОКН</a>
-        <a href="/pereplanirovka-okn">Перепланировка ОКН</a>
-        <a href="/soglasovanie-mosgornasledie">Согласование в Мосгорнаследии</a>
-        <a href="/ohrannoe-obyazatelstvo-okn">Охранное обязательство ОКН</a>
-        <a href="/remont-okn">Ремонт ОКН</a>
-        <a href="/remont-fasada-okn">Ремонт фасада ОКН</a>
-        <a href="/kapitalnyy-remont-okn">Капитальный ремонт ОКН</a>
-        <a href="/rekonstruktsiya-obekta-kulturnogo-naslediya">Реконструкция ОКН</a>
-        <a href="/obsledovanie-obektov-kulturnogo-naslediya">Обследование ОКН</a>
-        <a href="/tehnicheskoe-obsledovanie-zdaniy">Техническое обследование зданий</a>
-        <a href="/tehnicheskoe-zaklyuchenie">Техническое заключение</a>
-        <a href="/lazernoe-skanirovanie-zdaniy">Лазерное сканирование зданий</a>
-        <a href="/istoriko-kulturnaya-ekspertiza-okn">Сопровождение ГИКЭ</a>
-        <a href="/razreshenie-na-provedenie-rabot-po-sohraneniyu-okn">Разрешение ДКН на работы</a>
+    <details class="nav-services">
+      <summary>Услуги</summary>
+      <div class="services-dropdown">
+        <div class="service-group">
+          <strong>Проектирование</strong>
+          <a href="/proekt-restavratsii-okn">Проект реставрации ОКН</a>
+          <a href="/proekt-prisposobleniya-okn">Проект приспособления ОКН</a>
+          <a href="/pereplanirovka-okn">Перепланировка ОКН</a>
+          <a href="/razdel-obespecheniya-sohrannosti-okn">Раздел обеспечения сохранности ОКН</a>
+        </div>
+        <div class="service-group">
+          <strong>Обследование и оценка</strong>
+          <a href="/proverka-okn-pered-pokupkoy">Проверка ОКН перед покупкой</a>
+          <a href="/obsledovanie-obektov-kulturnogo-naslediya" aria-current="page">Обследование ОКН</a>
+          <a href="/tehnicheskoe-obsledovanie-zdaniy">Техническое обследование зданий</a>
+          <a href="/tehnicheskoe-zaklyuchenie">Техническое заключение</a>
+          <a href="/lazernoe-skanirovanie-zdaniy">Лазерное сканирование зданий</a>
+        </div>
+        <div class="service-group">
+          <strong>Ремонт и реконструкция</strong>
+          <a href="/remont-okn">Ремонт ОКН</a>
+          <a href="/remont-fasada-okn">Ремонт фасада ОКН</a>
+          <a href="/kapitalnyy-remont-okn">Капитальный ремонт ОКН</a>
+          <a href="/rekonstruktsiya-obekta-kulturnogo-naslediya">Реконструкция ОКН</a>
+        </div>
+        <div class="service-group">
+          <strong>Согласование и документы</strong>
+          <a href="/soglasovanie-mosgornasledie">Согласование в Мосгорнаследии</a>
+          <a href="/ohrannoe-obyazatelstvo-okn">Охранное обязательство ОКН</a>
+          <a href="/istoriko-kulturnaya-ekspertiza-okn">Сопровождение ГИКЭ</a>
+          <a href="/razreshenie-na-provedenie-rabot-po-sohraneniyu-okn">Разрешение ДКН на работы</a>
+        </div>
+        <a href="/#services">Обзор услуг бюро</a>
       </div>
-    </div>
+    </details>
+    <a href="/cases">Кейсы</a>
     <a href="/#process">Процесс</a>
     <a href="/#faq">FAQ</a>
     <a href="/blog">Блог</a>
@@ -2201,6 +2237,7 @@
     <a href="#cta-final" class="btn btn-outline btn-sm">Обсудить объект</a>
   </nav>
   <!-- Burger для мобильных -->
+  <a href="tel:+79337549879" class="nav-phone compact-phone">+7 933 754-98-79</a>
   <button type="button" class="burger" id="burgerBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Открыть меню">
     <span></span><span></span><span></span>
   </button>
@@ -2210,32 +2247,46 @@
 <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
   <div class="mobile-menu-inner">
     <nav class="mobile-nav" aria-label="Мобильная навигация">
-      <a href="/#services" class="mobile-nav-link">Услуги</a>
+    <details class="nav-services">
+      <summary class="mobile-nav-link">Услуги</summary>
       <div class="mobile-service-links">
-        <a href="/proekt-restavratsii-okn">Проект реставрации ОКН</a>
-        <a href="/razdel-obespecheniya-sohrannosti-okn">Раздел обеспечения сохранности ОКН</a>
-        <a href="/proekt-prisposobleniya-okn">Проект приспособления ОКН</a>
-        <a href="/pereplanirovka-okn">Перепланировка ОКН</a>
-        <a href="/soglasovanie-mosgornasledie">Согласование в Мосгорнаследии</a>
-        <a href="/ohrannoe-obyazatelstvo-okn">Охранное обязательство ОКН</a>
-        <a href="/remont-okn">Ремонт ОКН</a>
-        <a href="/remont-fasada-okn">Ремонт фасада ОКН</a>
-        <a href="/kapitalnyy-remont-okn">Капитальный ремонт ОКН</a>
-        <a href="/rekonstruktsiya-obekta-kulturnogo-naslediya">Реконструкция ОКН</a>
-        <a href="/obsledovanie-obektov-kulturnogo-naslediya">Обследование ОКН</a>
-        <a href="/tehnicheskoe-obsledovanie-zdaniy">Техническое обследование зданий</a>
-        <a href="/tehnicheskoe-zaklyuchenie">Техническое заключение</a>
-        <a href="/lazernoe-skanirovanie-zdaniy">Лазерное сканирование зданий</a>
-        <a href="/istoriko-kulturnaya-ekspertiza-okn">Сопровождение ГИКЭ</a>
-        <a href="/razreshenie-na-provedenie-rabot-po-sohraneniyu-okn">Разрешение ДКН на работы</a>
-        <a href="/cases">Кейсы</a>
-        <a href="/blog">Блог</a>
-    <a href="/contacts">Контакты</a>
+        <div class="service-group">
+          <strong>Проектирование</strong>
+          <a href="/proekt-restavratsii-okn">Проект реставрации ОКН</a>
+          <a href="/proekt-prisposobleniya-okn">Проект приспособления ОКН</a>
+          <a href="/pereplanirovka-okn">Перепланировка ОКН</a>
+          <a href="/razdel-obespecheniya-sohrannosti-okn">Раздел обеспечения сохранности ОКН</a>
+        </div>
+        <div class="service-group">
+          <strong>Обследование и оценка</strong>
+          <a href="/proverka-okn-pered-pokupkoy">Проверка ОКН перед покупкой</a>
+          <a href="/obsledovanie-obektov-kulturnogo-naslediya" aria-current="page">Обследование ОКН</a>
+          <a href="/tehnicheskoe-obsledovanie-zdaniy">Техническое обследование зданий</a>
+          <a href="/tehnicheskoe-zaklyuchenie">Техническое заключение</a>
+          <a href="/lazernoe-skanirovanie-zdaniy">Лазерное сканирование зданий</a>
+        </div>
+        <div class="service-group">
+          <strong>Ремонт и реконструкция</strong>
+          <a href="/remont-okn">Ремонт ОКН</a>
+          <a href="/remont-fasada-okn">Ремонт фасада ОКН</a>
+          <a href="/kapitalnyy-remont-okn">Капитальный ремонт ОКН</a>
+          <a href="/rekonstruktsiya-obekta-kulturnogo-naslediya">Реконструкция ОКН</a>
+        </div>
+        <div class="service-group">
+          <strong>Согласование и документы</strong>
+          <a href="/soglasovanie-mosgornasledie">Согласование в Мосгорнаследии</a>
+          <a href="/ohrannoe-obyazatelstvo-okn">Охранное обязательство ОКН</a>
+          <a href="/istoriko-kulturnaya-ekspertiza-okn">Сопровождение ГИКЭ</a>
+          <a href="/razreshenie-na-provedenie-rabot-po-sohraneniyu-okn">Разрешение ДКН на работы</a>
+        </div>
+        <a href="/#services">Обзор услуг бюро</a>
       </div>
-      <a href="/#process" class="mobile-nav-link">Процесс</a>
-      <a href="/#faq" class="mobile-nav-link">FAQ</a>
-      <a href="/blog" class="mobile-nav-link">Блог</a>
-      <a href="/o-kompanii">О нас</a>
+    </details>
+    <a href="/cases" class="mobile-nav-link">Кейсы</a>
+    <a href="/#process" class="mobile-nav-link">Процесс</a>
+    <a href="/#faq" class="mobile-nav-link">FAQ</a>
+    <a href="/blog" class="mobile-nav-link">Блог</a>
+    <a href="/o-kompanii" class="mobile-nav-link">О нас</a>
     <a href="/contacts" class="mobile-nav-link">Контакты</a>
     </nav>
     <div class="mobile-contacts">
@@ -2282,7 +2333,8 @@
   <svg class="hero-blueprint" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="140" y="140" width="520" height="340" stroke="currentColor" stroke-width="1"/><path d="M180 480V230L400 130L620 230V480" stroke="currentColor" stroke-width="1"/><path d="M220 270H320V380H220V270ZM350 270H450V380H350V270ZM480 270H580V380H480V270Z" stroke="currentColor" stroke-width="1"/><path d="M260 430H540" stroke="currentColor" stroke-width="1"/></svg>
   <div class="hero-inner">
     <div class="hero-content"><div class="hero-badge">Москва и область — обследование ОКН</div><h1 class="hero-title">Обследование объектов культурного наследия в Москве и Московской области<br><em>для точных проектных решений</em></h1><p class="hero-sub">Определяем фактическое состояние, изучаем исторические конструкции и материалы, готовим комплексные научные и натурные исследования для проекта реставрации, ремонта или приспособления.</p><div class="hero-ctas"><a href="#cta-final" class="btn btn-primary">Определить состав обследования</a><a href="#services" class="btn btn-outline">Что входит в работу</a></div><div class="hero-pills"><span class="hero-pill">Натурные исследования</span><span class="hero-pill">Техническое состояние</span><span class="hero-pill">Материалы и конструкции</span><span class="hero-pill">Основа для проекта</span><span class="hero-pill hero-pill--license">Лицензия Минкультуры РФ</span></div></div>
-    <div class="hero-video-wrap" aria-hidden="true"><div class="hero-video-frame"><video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="/assets/img/hero-video-poster.webp"><source src="/assets/video/hero-okn.mp4" type="video/mp4"><img src="/assets/img/hero-video-poster.webp" alt="" width="1400" height="598" decoding="async"></video></div><div class="hero-video-caption"><span>ОКН</span><span>Проектная документация</span></div></div>
+    <div class="hero-video-wrap"><div class="hero-video-frame"><video class="hero-video" muted loop playsinline preload="none" poster="/assets/img/hero-video-poster.webp" data-src="/assets/video/hero-okn.mp4" aria-hidden="true"><img src="/assets/img/hero-video-poster.webp" alt="" width="1400" height="598" decoding="async"></video>
+        <button type="button" class="hero-video-toggle" hidden>Смотреть видео</button></div><div class="hero-video-caption"><span>ОКН</span><span>Проектная документация</span></div></div>
   </div>
 </section>
 
@@ -2337,7 +2389,7 @@
   <div class="container service-crosslinks-inner">
     <a class="service-back-link" href="/">← На главную</a>
     <div class="service-links-title">Связанные услуги и материалы</div>
-    <div class="service-quick-links"><a href="/tehnicheskoe-obsledovanie-zdaniy"><strong>Техническое обследование здания:</strong> общий инженерный интент без специальной программы по ОКН.</a><a href="/tehnicheskoe-zaklyuchenie"><strong>Техническое заключение:</strong> выводы о состоянии конструкций по результатам обследования.</a><a href="/lazernoe-skanirovanie-zdaniy"><strong>Лазерное сканирование:</strong> геометрическая основа для обмеров, чертежей и BIM.</a><a href="/blog/akt-tehnicheskogo-sostoyaniya-okn"><strong>Акт технического состояния:</strong> когда нужен отдельный документ о состоянии ОКН.</a><a href="/proekt-restavratsii-okn"><strong>Проект реставрации:</strong> использует результаты исследований как основу решений.</a><a href="/proekt-prisposobleniya-okn"><strong>Приспособление:</strong> увязывает новую функцию с ограничениями объекта.</a><a href="/kapitalnyy-remont-okn"><strong>Капитальный ремонт:</strong> требует обоснованных решений по конструкциям и материалам.</a></div>
+    <div class="service-quick-links"><a href="/tehnicheskoe-obsledovanie-zdaniy"><strong>Техническое обследование здания:</strong> проверим состояние конструкций перед ремонтом или реконструкцией.</a><a href="/tehnicheskoe-zaklyuchenie"><strong>Техническое заключение:</strong> выводы о состоянии конструкций по результатам обследования.</a><a href="/lazernoe-skanirovanie-zdaniy"><strong>Лазерное сканирование:</strong> геометрическая основа для обмеров, чертежей и BIM.</a><a href="/blog/akt-tehnicheskogo-sostoyaniya-okn"><strong>Акт технического состояния:</strong> когда нужен отдельный документ о состоянии ОКН.</a><a href="/proekt-restavratsii-okn"><strong>Проект реставрации:</strong> использует результаты исследований как основу решений.</a><a href="/proekt-prisposobleniya-okn"><strong>Приспособление:</strong> увязывает новую функцию с ограничениями объекта.</a><a href="/kapitalnyy-remont-okn"><strong>Капитальный ремонт:</strong> требует обоснованных решений по конструкциям и материалам.</a></div>
   </div>
 </section>
 
@@ -2394,10 +2446,13 @@
 <section id="faq"><div class="container"><div class="faq-layout"><div class="faq-aside"><span class="label">Часто спрашивают</span><h2>Частые вопросы об обследовании ОКН</h2><p>Коротко о составе, отличиях документов и результате работ.</p><a href="#cta-final" class="btn btn-primary">Задать свой вопрос</a></div><div class="faq-list"><div class="faq-item active"><button type="button" class="faq-q" aria-expanded="true" onclick="toggleFaqBtn(this)"><span>Чем обследование ОКН отличается от обычного обследования здания?</span><div class="faq-toggle"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></button><div class="faq-a" role="region"><p>Помимо технического состояния учитываются статус объекта, предмет охраны, исторические конструкции и материалы, а результаты увязываются с задачей сохранения.</p></div></div><div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaqBtn(this)"><span>Всегда ли нужен акт технического состояния?</span><div class="faq-toggle"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></button><div class="faq-a" role="region"><p>Нет. Необходимость АТС и его место в комплекте определяются по цели работ, требованиям органа охраны и имеющимся документам.</p></div></div><div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaqBtn(this)"><span>Что входит в базовый состав обследования?</span><div class="faq-toggle"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></button><div class="faq-a" role="region"><p>Обычно анализ исходных данных, натурный осмотр, фотофиксация, фиксация дефектов и выводы. Инструментальные, лабораторные и инженерные исследования назначаются отдельно.</p></div></div><div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaqBtn(this)"><span>Можно ли определить стоимость без выезда?</span><div class="faq-toggle"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></button><div class="faq-a" role="region"><p>Предварительно — по документам, площади, доступности и цели обследования. Окончательный состав уточняется после анализа объекта и исходных материалов.</p></div></div><div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaqBtn(this)"><span>Какие документы нужны для оценки?</span><div class="faq-toggle"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></button><div class="faq-a" role="region"><p>Сведения о статусе ОКН, предмет охраны, планы, предыдущие обследования и описание планируемых работ. Если части документов нет, определим, что нужно запросить.</p></div></div><div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaqBtn(this)"><span>Можно ли сразу использовать результаты для проекта реставрации?</span><div class="faq-toggle"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></button><div class="faq-a" role="region"><p>Да, если программа исследований сформирована под проект и комплект содержит необходимые текстовые, графические и исследовательские материалы.</p></div></div></div></div></div></section>
 
 <!-- CTA FINAL -->
-<section id="cta-final"><div class="container"><div class="cta-layout"><div class="cta-left"><span class="label">Связаться</span><h2>Определим, какое обследование нужно вашему объекту</h2><p>Посмотрим статус ОКН, имеющиеся документы и будущую задачу. После этого предложим состав исследований без лишних работ.</p><div class="contact-list"><a class="contact-item" href="tel:+79337549879"><span class="contact-icon">☎</span>+7 933 754-98-79</a><a class="contact-item" href="mailto:oknproekt@ya.ru"><span class="contact-icon">@</span>oknproekt@ya.ru</a><a class="contact-item" href="https://t.me/vladislav_okn" target="_blank" rel="noopener"><span class="contact-icon">TG</span>Telegram</a></div></div><form class="contact-form" id="contactForm"><div class="form-title">Запрос по услуге: Обследование объекта культурного наследия</div><div class="form-row"><div class="form-group"><label for="fname">Имя</label><input id="fname" name="name" type="text" autocomplete="name" required></div><div class="form-group"><label for="fphone">Телефон</label><input id="fphone" name="phone" type="tel" autocomplete="tel" required></div></div><div class="form-group"><label for="ftype">Тип задачи</label><select id="ftype" name="service"><option value="">Выберите услугу</option><option>Проект реставрации ОКН</option><option>Раздел обеспечения сохранности</option><option>Проект приспособления ОКН</option><option>Перепланировка ОКН</option><option>Согласование проекта</option><option>Охранное обязательство ОКН</option><option>Капитальный ремонт ОКН</option><option>Реконструкция ОКН</option><option selected>Обследование ОКН</option><option>Организация и сопровождение ГИКЭ</option><option>Разрешение ДКН на работы</option><option>Авторский надзор</option><option>Не знаю — нужна консультация</option></select></div><div class="form-group"><label for="fdesc">Описание объекта</label><textarea id="fdesc" name="description" placeholder="Адрес, статус объекта, что планируете делать..."></textarea></div><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><button type="submit" class="btn btn-primary">Отправить запрос</button><p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p><div class="form-success" id="formSuccess"><h3>Запрос отправлен</h3><p>Мы свяжемся с вами после первичного просмотра задачи.</p></div></form></div></div></section>
+<section id="cta-final"><div class="container"><div class="cta-layout"><div class="cta-left"><span class="label">Связаться</span><h2>Определим, какое обследование нужно вашему объекту</h2><p>Посмотрим статус ОКН, имеющиеся документы и будущую задачу. После этого предложим состав исследований без лишних работ.</p><div class="contact-list"><a class="contact-item" href="tel:+79337549879"><span class="contact-icon">☎</span>+7 933 754-98-79</a><a class="contact-item" href="mailto:oknproekt@ya.ru"><span class="contact-icon">@</span>oknproekt@ya.ru</a><a class="contact-item" href="https://t.me/vladislav_okn" target="_blank" rel="noopener"><span class="contact-icon">TG</span>Telegram</a></div></div><form class="contact-form" id="contactForm" action="/api/lead" method="post"><div class="form-title">Запрос по услуге: Обследование объекта культурного наследия</div><div class="form-row"><div class="form-group"><label for="fname">Имя</label><input id="fname" maxlength="120" class="ym-disable-keys" aria-describedby="leadStatus" name="name" type="text" autocomplete="name" required></div><div class="form-group"><label for="fphone">Телефон</label><input id="fphone" maxlength="80" class="ym-disable-keys" aria-describedby="leadStatus" name="phone" type="tel" autocomplete="tel" required></div></div><div class="form-group"><label for="ftype">Тип задачи</label><select id="ftype" name="service"><option value="">Выберите услугу</option><option>Проект реставрации ОКН</option><option>Раздел обеспечения сохранности</option><option>Проект приспособления ОКН</option><option>Перепланировка ОКН</option><option>Согласование проекта</option><option>Охранное обязательство ОКН</option><option>Капитальный ремонт ОКН</option><option>Реконструкция ОКН</option><option selected>Обследование ОКН</option><option>Организация и сопровождение ГИКЭ</option><option>Разрешение ДКН на работы</option><option>Авторский надзор</option><option>Не знаю — нужна консультация</option></select></div><div class="form-group"><label for="fdesc">Описание объекта</label><textarea id="fdesc" maxlength="1200" class="ym-disable-keys" aria-describedby="leadStatus" name="description" placeholder="Адрес, статус объекта, что планируете делать..."></textarea></div><input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><p id="leadStatus" role="alert" tabindex="-1" style="color:#873325;margin-bottom:12px">Для отправки запроса включите JavaScript или позвоните нам по номеру +7 933 754-98-79.</p>
+        <button disabled id="submitBtn" type="submit" class="btn btn-primary">Отправить запрос</button><p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p></form>
+      <div class="form-success" id="formSuccess" role="status" tabindex="-1"><h3>Запрос отправлен</h3><p>Мы свяжемся с вами после первичного просмотра задачи.</p></div></div></div></section>
 
 <!-- FOOTER -->
-<footer>
+</main>
+        <footer>
   <div class="container">
     <div class="footer-inner">
       <a href="/" class="footer-logo">ОКН<span>.</span>Проект</a>
@@ -2449,132 +2504,6 @@
     const isOpen = item.classList.contains('active');
     item.classList.toggle('active');
     btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
-  }
-
-  // ─── ANALYTICS EVENTS ───
-  function trackEvent(eventName, params = {}) {
-    if (typeof window.gtag === 'function') {
-      window.gtag('event', eventName, params);
-    }
-  }
-
-  function bindContactAnalytics() {
-    document.querySelectorAll('a[href^="tel:"]').forEach((link) => {
-      link.addEventListener('click', () => trackEvent('click_phone', {
-        link_url: link.getAttribute('href') || '',
-        page_path: window.location.pathname
-      }));
-    });
-
-    document.querySelectorAll('a[href*="t.me/vladislav_okn"]').forEach((link) => {
-      link.addEventListener('click', () => trackEvent('click_telegram', {
-        link_url: link.getAttribute('href') || '',
-        page_path: window.location.pathname
-      }));
-    });
-
-    document.querySelectorAll('a[href*="max.ru/u/f9LHodD0cOIuvT3MGY3kozoYT3VnmzDZCpGZ56uAix4_Z9UCyUNVdOsdTGY"]').forEach((link) => {
-      link.addEventListener('click', () => trackEvent('click_max', {
-        link_url: link.getAttribute('href') || '',
-        page_path: window.location.pathname
-      }));
-    });
-  }
-
-  bindContactAnalytics();
-
-  // ─── FORM SUBMIT ───
-  const FORM_ENDPOINT = '/api/lead';
-
-  async function submitForm(e) {
-    if (e) e.preventDefault();
-
-    const nameEl = document.getElementById('fname');
-    const phoneEl = document.getElementById('fphone');
-    const honeypot = document.getElementById('website_url');
-    const btn = document.getElementById('submitBtn');
-
-    // Honeypot check (bot filled hidden field)
-    if (honeypot && honeypot.value) return;
-
-    // Clear previous errors
-    clearErrors();
-
-    let valid = true;
-
-    if (!nameEl.value.trim()) {
-      showError(nameEl, 'Укажите ваше имя');
-      valid = false;
-    }
-
-    const phoneVal = phoneEl.value.trim();
-    if (!phoneVal) {
-      showError(phoneEl, 'Укажите номер телефона');
-      valid = false;
-    } else if (!/^[\d\s\+\(\)\-]{7,}$/.test(phoneVal)) {
-      showError(phoneEl, 'Проверьте формат номера');
-      valid = false;
-    }
-
-    if (!valid) return;
-
-    btn.disabled = true;
-    btn.dataset.originalHtml = btn.innerHTML;
-    btn.textContent = 'Отправляем…';
-
-    const type = document.getElementById('ftype').value;
-    const desc = document.getElementById('fdesc').value.trim();
-
-    if (FORM_ENDPOINT) {
-      try {
-        const response = await fetch(FORM_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            name: nameEl.value.trim(),
-            phone: phoneVal, service: type, description: desc
-          })
-        });
-
-        if (!response.ok) {
-          let apiError = '';
-          try {
-            const payload = await response.json();
-            apiError = payload?.error || '';
-          } catch {}
-          throw new Error(apiError || 'Lead API failed');
-        }
-      } catch(err) {
-        console.warn('Form submit error:', err);
-        alert('Не удалось отправить запрос. Попробуйте еще раз или напишите нам в Telegram.');
-        btn.disabled = false;
-        btn.innerHTML = btn.dataset.originalHtml || 'Отправить запрос';
-        return;
-      }
-    }
-
-    trackEvent('generate_lead', {
-      form_type: type || 'Не указано',
-      page_path: window.location.pathname
-    });
-
-    document.getElementById('contactForm').style.display = 'none';
-    document.getElementById('formSuccess').style.display = 'block';
-  }
-
-  function showError(el, msg) {
-    el.classList.add('input-error');
-    const err = document.createElement('span');
-    err.className = 'field-error';
-    err.textContent = msg;
-    err.setAttribute('role', 'alert');
-    el.parentNode.appendChild(err);
-    el.focus();
-  }
-
-  function clearErrors() {
-    document.querySelectorAll('.input-error').forEach(el => el.classList.remove('input-error'));
-    document.querySelectorAll('.field-error').forEach(el => el.remove());
   }
 
   // ─── SCROLL ANIMATIONS ───
@@ -2642,7 +2571,9 @@
   function closeMobileMenu() {
     burgerBtn.classList.remove('open');
     burgerBtn.setAttribute('aria-expanded', 'false');
+    burgerBtn.setAttribute('aria-label', 'Открыть меню');
     mobileMenu.classList.remove('open');
+    mobileMenu.querySelectorAll('details[open]').forEach(item => { item.open = false; });
     mobileMenu.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('menu-open');
   }
@@ -2655,7 +2586,9 @@
       } else {
         burgerBtn.classList.add('open');
         burgerBtn.setAttribute('aria-expanded', 'true');
+        burgerBtn.setAttribute('aria-label', 'Закрыть меню');
         mobileMenu.classList.add('open');
+        mobileMenu.scrollTop = 0;
         mobileMenu.setAttribute('aria-hidden', 'false');
         document.body.classList.add('menu-open');
       }
@@ -2679,5 +2612,7 @@
   }
 
 </script>
+<script src="/assets/js/lead-20261218.js" defer></script>
+<script src="/assets/js/navigation-20261218.js" defer></script>
 </body>
 </html>

@@ -121,6 +121,22 @@
       "destination": "/cases-static.html"
     },
     {
+      "source": "/proverka-okn-pered-pokupkoy",
+      "destination": "/service-proverka-pered-pokupkoy.html"
+    },
+    {
+      "source": "/cases/osokn-demontazh-uzkoe",
+      "destination": "/case-osokn-uzkoe.html"
+    },
+    {
+      "source": "/cases/osokn-seti-suvorovskaya",
+      "destination": "/case-osokn-suvorovskaya.html"
+    },
+    {
+      "source": "/cases/osokn-letnee-kafe-depo",
+      "destination": "/case-osokn-depo.html"
+    },
+    {
       "source": "/contacts",
       "destination": "/contacts-static.html"
     },
