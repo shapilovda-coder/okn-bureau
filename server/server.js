@@ -189,8 +189,21 @@ async function serveStatic(req, res) {
   const normalizedPathname = pathname.replace(/\/+$/, "") || "/";
   const canonical = canonicalByFile.get(normalizedPathname)
     || (routeMap.has(normalizedPathname) ? normalizedPathname : null);
-  if (canonical && url.pathname !== canonical) {
-    res.writeHead(301, { ...SECURITY_HEADERS, Location: canonical + url.search, "Cache-Control": "no-cache" });
+  // Old GET forms produced URLs containing contact details. Clean them before serving HTML.
+  const keys = [...url.searchParams.keys()];
+  const hasLeadData = keys.some(key => /^(name|phone|description|website|website_url)$/i.test(key));
+  if (canonical && (hasLeadData || url.pathname !== canonical)) {
+    if (hasLeadData) {
+      for (const key of keys) {
+        if (/^(name|phone|description|website|website_url|service)$/i.test(key)) url.searchParams.delete(key);
+      }
+    }
+    res.writeHead(301, {
+      ...SECURITY_HEADERS,
+      Location: canonical + url.search,
+      "Cache-Control": hasLeadData ? "no-store" : "no-cache",
+      ...(hasLeadData ? { "Referrer-Policy": "no-referrer" } : {}),
+    });
     res.end();
     return;
   }

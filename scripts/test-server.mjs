@@ -60,6 +60,25 @@ test("every HTML alias and trailing slash redirects to its canonical URL, preser
   }
 });
 
+test("legacy form URLs remove private fields in one redirect and retain campaign attribution", async () => {
+  for (const path of ["/remont-okn", "/remont-okn/", "/service-remont.html"]) {
+    const query = "?name=test&phone=hidden&phone=again&service=repair&website=&website_url=&description=x&Phone=test&utm_source=audit&yclid=123";
+    const response = await fetch(origin + path + query, { redirect: "manual" });
+    assert.equal(response.status, 301);
+    assert.equal(response.headers.get("location"), "/remont-okn?utm_source=audit&yclid=123");
+    assert.equal(response.headers.get("referrer-policy"), "no-referrer");
+    assert.equal(response.headers.get("cache-control"), "no-store");
+    const clean = await fetch(origin + response.headers.get("location"), { redirect: "manual" });
+    assert.equal(clean.status, 200);
+    await clean.text();
+  }
+  const stripped = await fetch(origin + "/remont-okn?%70hone=hidden", { redirect: "manual" });
+  assert.equal(stripped.headers.get("location"), "/remont-okn");
+  const serviceOnly = await fetch(origin + "/remont-okn?service=repair", { redirect: "manual" });
+  assert.equal(serviceOnly.status, 200);
+  await serviceOnly.text();
+});
+
 test("malformed encoded URLs return 400 and do not stop the server", async () => {
   for (const path of ["/%", "/%E0%A4%A", "/%00"]) {
     const bad = await fetch(origin + path);
