@@ -2316,7 +2316,7 @@
     <span class="label">Москва и Московская область</span>
     <h1>Проверка ОКН перед покупкой</h1>
     <p>Можно ли открыть кафе в особняке, разделить этаж на офисы или устроить отдельный вход? До сделки архитектор сопоставит вашу задачу с планами здания и предметом охраны. Вы получите записку с ограничениями, возможными вариантами и вопросами к продавцу.</p>
-    <div class="actions"><a href="#cta-final" class="btn btn-primary">Запросить проверку</a><a href="#example">Пример записки</a></div>
+    <div class="actions"><a href="#cta-final" class="btn btn-primary">Запросить проверку</a><a href="#example">Пример записки</a><a href="#auction">Перед торгами</a></div>
   </div>
   <figure>
     <a href="/assets/cases/maslennikovykh-petukhovykh-facade.webp" target="_blank" rel="noopener" aria-label="Открыть изображение в полном размере в новой вкладке">
@@ -2339,6 +2339,13 @@
 <li><span aria-hidden="true">03</span><div><h3>Вывод для покупателя</h3><p>Пока нет оснований закладывать новый вход вместо окна в основной сценарий. Сначала проверить вариант с существующим входом. Если он не подходит, до решения о покупке отдельно проработать спорный проём с архитектором.</p></div></li>
 </ol></div>
 </div></section>
+<section id="auction"><div class="container spread">
+  <div><span class="label">Для участника аукциона</span><h2>Проверка ОКН перед торгами</h2></div>
+  <div><p>Пришлите ссылку или номер лота, дату окончания приёма заявок и описание будущего использования. Укажите, без какого изменения проект потеряет смысл.</p>
+<p>Предположим, на торги выставлены главный дом усадьбы и флигель. Для гостиницы вы рассчитываете разместить номера в обоих зданиях, но в документах лота есть только планы главного дома.</p>
+<p>Архитектор сверит номера строений с планами и описанием предмета охраны. Для главного дома оценит, как планировка соотносится с размещением номеров. По флигелю укажет, какие планы и сведения об охраняемых интерьерах запросить у организатора торгов до подачи заявки.</p>
+<div class="next-links"><a href="#cta-final">Запросить проверку лота</a></div></div>
+</div></section>
 <section><div class="container spread">
   <div><span class="label">Условия</span><h2>Документы, сроки и стоимость проверки</h2></div>
   <div><p>Для первичного разговора достаточно адреса, ссылки на объявление и описания будущего использования. Полезны план с границами помещения, фотографии фасадов и интерьеров, предмет охраны, охранное обязательство и документы по предыдущим работам.</p>
@@ -2354,8 +2361,8 @@
     <form class="contact-form" id="contactForm" action="/api/lead" method="post">
       <div class="form-title">Проверка ОКН перед покупкой</div>
       <div class="form-row"><div class="form-group"><label for="fname">Имя</label><input id="fname" maxlength="120" class="ym-disable-keys" aria-describedby="leadStatus" name="name" type="text" autocomplete="name" required></div><div class="form-group"><label for="fphone">Телефон</label><input id="fphone" maxlength="80" class="ym-disable-keys" aria-describedby="leadStatus" name="phone" type="tel" autocomplete="tel" required></div></div>
-      <div class="form-group"><label for="ftype">Тип задачи</label><select id="ftype" name="service"><option selected>Проверка ОКН перед покупкой</option><option>Проект приспособления ОКН</option><option>Обследование ОКН</option><option>Не знаю — нужна консультация</option></select></div>
-      <div class="form-group"><label for="fdesc">Описание объекта</label><textarea id="fdesc" maxlength="1200" class="ym-disable-keys" aria-describedby="leadStatus" name="description" placeholder="Адрес, здание или помещение, будущая функция, срок решения"></textarea></div>
+      <div class="form-group"><label for="ftype">Тип задачи</label><select id="ftype" name="service"><option selected>Проверка ОКН перед покупкой</option><option>Проверка ОКН перед торгами</option><option>Проект приспособления ОКН</option><option>Обследование ОКН</option><option>Не знаю — нужна консультация</option></select></div>
+      <div class="form-group"><label for="fdesc">Описание объекта или ссылка на лот</label><textarea id="fdesc" maxlength="1200" class="ym-disable-keys" aria-describedby="leadStatus" name="description" placeholder="Адрес или номер лота, что планируете изменить, срок подачи заявки или решения"></textarea></div>
       <input id="website_url" type="text" name="website_url" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       <p id="leadStatus" role="alert" tabindex="-1" style="color:#873325;margin-bottom:12px">Для отправки запроса включите JavaScript или позвоните нам по номеру +7 933 754-98-79.</p>
         <button disabled id="submitBtn" type="submit" class="btn btn-primary">Отправить запрос</button>
